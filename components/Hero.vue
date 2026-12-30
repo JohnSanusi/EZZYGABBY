@@ -4,7 +4,7 @@ const images = [
   "/img-2.jpeg",
   "/img-30.jpg",
   "/img-3.jpeg",
-  "/img-31.jpg",
+  "/img-124.jpg",
   "/img-5.jpg",
 ];
 </script>
