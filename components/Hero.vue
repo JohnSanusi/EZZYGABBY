@@ -1,6 +1,6 @@
 <script setup>
 const images = [
-  "/img-29.jpg",
+  "/img-120.jpg",
   "/img-2.jpeg",
   "/img-30.jpg",
   "/img-3.jpeg",
