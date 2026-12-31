@@ -79,12 +79,12 @@ onUnmounted(() => {
         :style="{ backgroundImage: `url(${getMediaBlurSrc(slide.src, slide.provider)})` }"
       ></div>
       <img
-        :src="getMediaSrc(slide.src, slide.provider, 1280)"
+        :src="getMediaSrc(slide.src, slide.provider, 1080)"
         :srcset="getMediaSrcSet(slide.src, slide.provider)"
         sizes="100vw"
         :alt="slide.alt"
-        :fetchpriority="idx === 0 ? 'high' : 'auto'"
-        loading="eager"
+        :fetchpriority="idx === 0 ? 'high' : 'low'"
+        :loading="idx === 0 ? 'eager' : 'lazy'"
         decoding="async"
         class="relative w-full h-full object-cover object-top"
       />

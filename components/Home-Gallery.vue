@@ -67,11 +67,11 @@ const bentoSlotClass = (idx: number) => {
             :style="{ backgroundImage: `url(${getMediaBlurSrc(image.src, image.provider)})` }"
           ></div>
           <img
-            :src="getMediaSrc(image.src, image.provider, idx === 0 || idx === 6 ? 1000 : 640)"
+            :src="getMediaSrc(image.src, image.provider, idx === 0 || idx === 6 ? 720 : 480)"
             :srcset="getMediaSrcSet(image.src, image.provider)"
             :sizes="idx === 0 || idx === 6 ? '(max-width: 768px) 50vw, 50vw' : '(max-width: 768px) 50vw, 25vw'"
             :alt="image.alt"
-            loading="eager"
+            loading="lazy"
             decoding="async"
             class="relative w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
           />

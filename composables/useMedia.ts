@@ -49,7 +49,7 @@ export function getMediaSrcSet(
   provider: MediaProvider
 ): string | undefined {
   if (provider !== "cloudinary") return undefined;
-  return [480, 800, 1280]
+  return [400, 720, 1080]
     .map((w) => `${getMediaSrc(src, provider, w)} ${w}w`)
     .join(", ");
 }

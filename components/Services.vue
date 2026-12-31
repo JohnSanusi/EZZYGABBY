@@ -155,9 +155,9 @@ const activePreview = computed(
               ></div>
               <img
                 v-if="img"
-                :src="getMediaSrc(img.src, img.provider, 800)"
+                :src="getMediaSrc(img.src, img.provider, 720)"
                 :alt="img.alt"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
                 class="relative w-full h-full object-cover object-top"
               />
