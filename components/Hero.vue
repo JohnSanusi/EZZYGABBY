@@ -8,6 +8,22 @@ const activeIndex = ref(0);
 
 const activeSlide = computed(() => slides.value[activeIndex.value] ?? null);
 
+useHead(() => {
+  const first = slides.value[0];
+  if (!first) return {};
+  return {
+    link: [
+      {
+        rel: "preload",
+        as: "image",
+        href: getMediaSrc(first.src, first.provider, 1200),
+        imagesrcset: getMediaSrcSet(first.src, first.provider),
+        imagesizes: "(max-width: 1024px) 100vw, 58vw",
+      },
+    ],
+  };
+});
+
 let timer: ReturnType<typeof setInterval> | null = null;
 
 const setSlide = (idx: number) => {

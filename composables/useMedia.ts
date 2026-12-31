@@ -30,7 +30,7 @@ export function getMediaSrc(
   const config = useRuntimeConfig();
   const cloudName = config.public.cloudinaryCloudName || "qg0bcvwp";
   const cleanSrc = src.replace(/^\/+/, "");
-  return `https://res.cloudinary.com/${cloudName}/image/upload/f_auto,q_auto:good,w_${width},c_limit/${cleanSrc}`;
+  return `https://res.cloudinary.com/${cloudName}/image/upload/f_auto,q_auto,w_${width},c_limit/${cleanSrc}`;
 }
 
 export function getMediaSrcSet(
