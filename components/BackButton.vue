@@ -1,11 +1,11 @@
-<script setup></script>
+<script setup lang="ts"></script>
 
 <template>
   <NuxtLink
     to="/"
-    class="group fixed top-6 left-6 z-50 flex items-center gap-2 px-5 py-3 bg-slate-800/80 backdrop-blur-xl border border-slate-700/50 hover:border-emerald-500 text-white font-semibold rounded-xl transition-all duration-300 hover:shadow-xl hover:shadow-emerald-500/30 hover:-translate-x-1"
+    class="group fixed top-6 left-6 z-40 inline-flex items-center gap-2.5 px-5 py-2.5 bg-[#111114]/85 backdrop-blur-xl border border-white/10 hover:border-[#D4AF7A]/60 text-xs uppercase tracking-[0.2em] text-[#F5F3EF] rounded-full transition-all duration-300"
   >
-    <i class="pi pi-arrow-left text-base text-emerald-400 group-hover:-translate-x-1 transition-transform duration-300"></i>
-    <span>Back</span>
+    <i class="pi pi-arrow-left text-xs text-[#D4AF7A] group-hover:-translate-x-0.5 transition-transform"></i>
+    <span>Home</span>
   </NuxtLink>
 </template>

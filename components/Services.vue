@@ -1,10 +1,11 @@
-<script setup>
+<script setup lang="ts">
 const services = [
   {
+    number: "01",
     icon: "pi pi-user",
     name: "Portrait & Lifestyle",
-    description: "For the bold, the soft, the real you - captured perfectly",
-    List: [
+    description: "For the bold, the soft, the real you — captured with natural poise and depth.",
+    items: [
       "Individual & Couple Portraits",
       "Personal Brand Shots",
       "Lifestyle Photography",
@@ -12,12 +13,12 @@ const services = [
       "Professional Headshots",
     ],
   },
-
   {
+    number: "02",
     icon: "pi pi-calendar",
     name: "Events & Celebrations",
-    description: "Turning fleeting moments into timeless memories",
-    List: [
+    description: "Turning fleeting moments and atmosphere into timeless visual heirlooms.",
+    items: [
       "Weddings",
       "Birthdays",
       "Graduations",
@@ -26,73 +27,76 @@ const services = [
     ],
   },
   {
-    icon: "pi pi-cog",
+    number: "03",
+    icon: "pi pi-sliders-h",
     name: "Editing & Enhancements",
-    description: "Because raw isn't always ready. Let's make your photos pop",
-    List: [
+    description: "Because raw isn't always ready — refined finishing that elevates every frame.",
+    items: [
       "Professional Retouching",
-      "Color Grading",
+      "Editorial Color Grading",
       "Background Cleanup",
       "Skin Smoothing & Blemish Fixes",
-      "Creative Edits",
+      "Creative Direction Edits",
     ],
   },
 ];
 </script>
+
 <template>
-  <section id="services" class="py-16 px-6 text-white flex flex-col justify-center">
-    <p
-      data-aos="fade-in"
-      data-aos-duration="1000"
-      class="text-white tracking-widest border border-green-500 cursor-pointer focus:ring-4 flex justify-center items-center font-semibold rounded-3xl text-sm w-48 md:text-base px-4 py-2.5 text-center mb-12 self-center"
-    >
-      Services I Offer
-    </p>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-7xl mx-auto">
-      <div
-        v-for="(service, index) in services"
-        :key="index"
-        class="group"
-        data-aos="fade-up"
-        data-aos-duration="800"
-        :data-aos-delay="index * 100"
-      >
-        <div
-          class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900/90 to-slate-800/90 backdrop-blur-sm border border-slate-700/50 hover:border-green-500/50 transition-all duration-500 hover:shadow-2xl hover:shadow-green-500/20 hover:-translate-y-2 h-full"
-        >
-          <!-- Gradient overlay on hover -->
-          <div class="absolute inset-0 bg-gradient-to-br from-green-500/0 to-green-600/0 group-hover:from-green-500/5 group-hover:to-green-600/10 transition-all duration-500"></div>
-          
-          <div class="relative p-6 md:p-8 flex flex-col h-full">
-            <!-- Icon -->
-            <div
-              class="relative mb-6 w-16 h-16 rounded-2xl bg-gradient-to-br from-green-500/20 to-green-600/20 border border-green-500/30 flex items-center justify-center group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-green-500/50 transition-all duration-300"
-            >
-              <i :class="service.icon" class="text-3xl text-green-400"></i>
-            </div>
-            
-            <!-- Title -->
-            <h3 class="text-2xl md:text-3xl font-bold mb-3 text-white group-hover:text-green-400 transition-colors duration-300">
-              {{ service.name }}
-            </h3>
-            
-            <!-- Description -->
-            <p class="text-gray-400 text-sm md:text-base mb-6 leading-relaxed">
-              {{ service.description }}
-            </p>
-            
-            <!-- List -->
-            <ul class="space-y-3 mt-auto">
-              <li
-                v-for="(listItem, idx) in service.List"
-                :key="idx"
-                class="flex items-start gap-3 text-gray-300 text-sm md:text-base group/item hover:text-green-400 transition-colors duration-200"
-              >
-                <i class="pi pi-check-circle text-green-500 text-base mt-0.5 flex-shrink-0"></i>
-                <span>{{ listItem }}</span>
-              </li>
-            </ul>
+  <section id="services" class="relative py-24 lg:py-32 bg-[#08080A] border-t border-white/[0.05]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <!-- Header -->
+      <div v-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 lg:mb-18">
+        <div class="space-y-4">
+          <div class="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#D4AF7A]">
+            <span>02</span>
+            <span class="w-8 h-px bg-[#D4AF7A]/60"></span>
+            <span>Services</span>
           </div>
+          <h2 class="font-display text-4xl sm:text-5xl font-medium text-[#F5F3EF]">
+            Crafted For Every Occasion
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-[#9CA3AF] max-w-md">
+          Tailored photography and post-production packages designed around your timeline, setting, and aesthetic.
+        </p>
+      </div>
+
+      <!-- Service Cards -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div
+          v-for="(service, idx) in services"
+          :key="service.number"
+          v-reveal="idx * 100"
+          class="group relative p-8 rounded-2xl bg-[#111114] border border-white/[0.07] hover:border-[#D4AF7A]/40 transition-all duration-500 flex flex-col"
+        >
+          <div class="flex items-center justify-between mb-8">
+            <span class="font-mono text-xs tracking-widest text-[#D4AF7A]/80">
+              {{ service.number }}
+            </span>
+            <div class="w-11 h-11 rounded-full bg-white/[0.04] border border-white/[0.08] group-hover:border-[#D4AF7A]/40 flex items-center justify-center transition-colors duration-300">
+              <i :class="service.icon" class="text-base text-[#D4AF7A]"></i>
+            </div>
+          </div>
+
+          <h3 class="font-display text-3xl text-[#F5F3EF] group-hover:text-[#D4AF7A] transition-colors duration-300 mb-3">
+            {{ service.name }}
+          </h3>
+
+          <p class="text-sm text-[#9CA3AF] leading-relaxed mb-8">
+            {{ service.description }}
+          </p>
+
+          <ul class="space-y-3 pt-6 mt-auto border-t border-white/[0.07]">
+            <li
+              v-for="item in service.items"
+              :key="item"
+              class="flex items-center gap-3 text-sm text-[#D1D5DB]"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-[#D4AF7A]/80 shrink-0"></span>
+              <span>{{ item }}</span>
+            </li>
+          </ul>
         </div>
       </div>
     </div>

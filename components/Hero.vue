@@ -1,137 +1,170 @@
-<script setup>
-const images = [
-  "/img-120.jpg",
-  "/img-2.jpeg",
-  "/img-30.jpg",
-  "/img-3.jpeg",
-  "/img-124.jpg",
-  "/img-5.jpg",
-];
+<script setup lang="ts">
+import { computed, onMounted, onUnmounted, ref } from "vue";
+import { useHeroSlides } from "~/composables/useMedia";
+
+const { data } = await useHeroSlides();
+const slides = computed(() => data.value?.slides ?? []);
+const activeIndex = ref(0);
+
+const activeSlide = computed(() => slides.value[activeIndex.value] ?? null);
+
+let timer: ReturnType<typeof setInterval> | null = null;
+
+const setSlide = (idx: number) => {
+  activeIndex.value = idx;
+  restartTimer();
+};
+
+const nextSlide = () => {
+  if (slides.value.length <= 1) return;
+  activeIndex.value = (activeIndex.value + 1) % slides.value.length;
+};
+
+const restartTimer = () => {
+  if (timer) clearInterval(timer);
+  if (slides.value.length > 1) {
+    timer = setInterval(nextSlide, 5500);
+  }
+};
+
+onMounted(() => {
+  restartTimer();
+});
+
+onUnmounted(() => {
+  if (timer) clearInterval(timer);
+});
 </script>
 
 <template>
-  <section class="relative h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 overflow-hidden mt-20">
-    <!-- Ambient background effects -->
-    <div class="absolute inset-0 opacity-30">
-      <div class="absolute top-0 right-0 w-1/2 h-1/2 bg-emerald-500/20 blur-3xl rounded-full"></div>
-      <div class="absolute bottom-0 left-0 w-1/2 h-1/2 bg-green-500/10 blur-3xl rounded-full"></div>
-    </div>
-    
-    <div class="relative max-w-7xl mx-auto px-6 h-full flex items-center">
-      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        
-        <!-- Text Content -->
-        <div 
-          class="space-y-8 lg:pr-8"
-          data-aos="fade-right"
-          data-aos-duration="1000"
-        >
-          <div class="space-y-4">
-            <div class="inline-block">
-              <span class="px-4 py-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-emerald-400 text-sm font-medium backdrop-blur-sm">
-                Professional Photography
-              </span>
-            </div>
-            
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
-              <span class="block text-white mb-1">Time Fades,</span>
-              <span class="block bg-gradient-to-r from-emerald-400 via-green-400 to-teal-400 bg-clip-text text-transparent">
-                My Shots Don't.
-              </span>
-            </h1>
-            
-            <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-xl">
-              I don't just take pictures — I capture vibes. Weddings, portraits, and raw moments you'll never forget.
-            </p>
+  <section
+    id="hero"
+    class="relative min-h-screen pt-28 pb-16 lg:pt-32 lg:pb-20 flex items-center bg-[#08080A] overflow-hidden"
+  >
+    <!-- Subtle editorial ambient glow -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-40 right-0 w-[520px] h-[520px] rounded-full bg-[#D4AF7A]/[0.06] blur-[140px]"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute bottom-0 -left-32 w-[420px] h-[420px] rounded-full bg-emerald-500/[0.04] blur-[140px]"
+    ></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-10 w-full">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Editorial Copy -->
+        <div class="lg:col-span-5 space-y-8">
+          <div class="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#D4AF7A]">
+            <span class="w-8 h-px bg-[#D4AF7A]/70"></span>
+            <span>London, UK · Visual Storyteller</span>
           </div>
-          
-          <div class="flex flex-wrap gap-4">
+
+          <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-medium leading-[1.03] tracking-tight text-[#F5F3EF]">
+            Time Fades,
+            <span class="block italic font-normal text-[#D4AF7A] mt-1">
+              My Shots Don't.
+            </span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#9CA3AF] leading-relaxed max-w-md font-light">
+            I don't just take pictures — I capture atmosphere. Weddings, editorial portraits, and raw moments crafted to outlast the moment.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
             <NuxtLink
               to="/gallery"
-              class="group relative px-8 py-4 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-xl transition-all duration-300 hover:shadow-2xl hover:shadow-emerald-500/50 hover:-translate-y-0.5"
+              class="px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-semibold bg-[#D4AF7A] text-[#08080A] hover:bg-[#E2C293] rounded-full transition-all duration-300 hover:shadow-[0_0_30px_rgba(212,175,122,0.28)]"
             >
-              View My Work
-              <span class="absolute inset-0 rounded-xl bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+              Explore Portfolio
             </NuxtLink>
-            
+
             <a
               href="#contact"
-              class="px-8 py-4 bg-white/5 hover:bg-white/10 backdrop-blur-sm border border-white/10 hover:border-emerald-500/50 text-white font-semibold rounded-xl transition-all duration-300"
+              class="px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-[#F5F3EF] border border-white/15 hover:border-[#D4AF7A]/60 rounded-full transition-colors duration-300"
             >
-              Contact Me
+              Get In Touch
             </a>
           </div>
-          
-          
+
+          <!-- Slide Index Controls -->
+          <div v-if="slides.length > 1" class="pt-6 border-t border-white/[0.08] flex items-center justify-between max-w-md">
+            <div class="flex items-center gap-2">
+              <button
+                v-for="(slide, idx) in slides"
+                :key="slide.id"
+                type="button"
+                :aria-label="`View slide ${idx + 1}: ${slide.title}`"
+                @click="setSlide(idx)"
+                class="h-1 rounded-full transition-all duration-500 cursor-pointer"
+                :class="
+                  idx === activeIndex
+                    ? 'w-10 bg-[#D4AF7A]'
+                    : 'w-4 bg-white/20 hover:bg-white/40'
+                "
+              ></button>
+            </div>
+            <span class="text-xs font-mono tracking-widest text-[#9CA3AF]">
+              {{ String(activeIndex + 1).padStart(2, "0") }} /
+              {{ String(slides.length).padStart(2, "0") }}
+            </span>
+          </div>
         </div>
 
-        <!-- Modern Bento Grid -->
-        <div 
-          class="relative"
-          data-aos="fade-left"
-          data-aos-duration="1000"
-        >
-          <!-- Glow effect behind grid -->
-          <div class="absolute -inset-4 bg-gradient-to-r from-emerald-500/20 to-green-500/20 blur-3xl opacity-30 animate-pulse"></div>
-          
-          <div class="relative grid grid-cols-6 grid-rows-6 gap-3 h-[450px] lg:h-[550px]">
-            <!-- Large featured image - top left -->
-            <div class="col-span-4 row-span-4 rounded-2xl overflow-hidden group relative bg-slate-800">
-              <NuxtImg
-                :src="images[0]"
-                alt="Featured"
-                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              <div class="absolute bottom-4 left-4 text-white font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                Wedding Collection
+        <!-- Editorial Showcase Frame -->
+        <div class="lg:col-span-7">
+          <div class="relative aspect-[4/5] sm:aspect-[16/13] lg:aspect-[5/4] rounded-2xl overflow-hidden bg-[#111114] border border-white/[0.08] shadow-2xl">
+            <Transition
+              mode="out-in"
+              enter-active-class="transition-all duration-700 ease-out"
+              enter-from-class="opacity-0 scale-105"
+              enter-to-class="opacity-100 scale-100"
+              leave-active-class="transition-all duration-500 ease-in"
+              leave-from-class="opacity-100 scale-100"
+              leave-to-class="opacity-0"
+            >
+              <div
+                v-if="activeSlide"
+                :key="activeSlide.id"
+                class="relative w-full h-full"
+              >
+                <NuxtImg
+                  :provider="activeSlide.provider === 'cloudinary' ? 'cloudinary' : undefined"
+                  :src="activeSlide.src"
+                  :alt="activeSlide.alt"
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  fetchpriority="high"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#08080A]/85 via-[#08080A]/10 to-transparent"></div>
+
+                <!-- Slide Caption -->
+                <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4">
+                  <div>
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-[#D4AF7A] mb-1">
+                      Featured Series
+                    </p>
+                    <h2 class="font-display text-2xl sm:text-3xl text-[#F5F3EF] font-medium">
+                      {{ activeSlide.title }}
+                    </h2>
+                    <p v-if="activeSlide.subtitle" class="text-xs sm:text-sm text-[#9CA3AF] mt-0.5">
+                      {{ activeSlide.subtitle }}
+                    </p>
+                  </div>
+
+                  <NuxtLink
+                    to="/gallery"
+                    class="hidden sm:inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#F5F3EF] hover:text-[#D4AF7A] transition-colors shrink-0"
+                  >
+                    <span>View All</span>
+                    <i class="pi pi-arrow-up-right text-xs"></i>
+                  </NuxtLink>
+                </div>
               </div>
-            </div>
-
-            <!-- Tall image - top right -->
-            <div class="col-span-2 row-span-3 rounded-2xl overflow-hidden group relative bg-slate-800">
-              <NuxtImg
-                :src="images[1]"
-                alt="Portrait"
-                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-            </div>
-
-            <!-- Bottom row - three images -->
-            <div class="col-span-2 row-span-2 rounded-2xl overflow-hidden group relative bg-slate-800">
-              <NuxtImg
-                :src="images[2]"
-                alt="Event"
-                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-            </div>
-
-            <div class="col-span-2 row-span-3 rounded-2xl overflow-hidden group relative bg-slate-800">
-              <NuxtImg
-                :src="images[3]"
-                alt="Portrait"
-                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-            </div>
-
-            <div class="col-span-2 row-span-2 rounded-2xl overflow-hidden group relative bg-slate-800">
-              <NuxtImg
-                :src="images[4]"
-                alt="Moment"
-                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-            </div>
+            </Transition>
           </div>
         </div>
       </div>
     </div>
-
-    <!-- Bottom fade -->
-    <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-slate-950 to-transparent"></div>
   </section>
 </template>
-

@@ -1,118 +1,95 @@
-<script setup></script>
+<script setup lang="ts">
+const stats = [
+  { value: "500+", label: "Events Captured" },
+  { value: "1000+", label: "Happy Clients" },
+  { value: "5+", label: "Years Experience" },
+  { value: "5★", label: "Rated Service" },
+];
+
+const pillars = [
+  {
+    icon: "pi pi-heart",
+    title: "Passionate",
+    description: "Every frame is composed with intention, emotion, and respect for your story.",
+  },
+  {
+    icon: "pi pi-star",
+    title: "Editorial Standard",
+    description: "High-resolution delivery, refined color grading, and timeless composition.",
+  },
+  {
+    icon: "pi pi-users",
+    title: "Client-Focused",
+    description: "Calm direction and effortless sessions tailored around your vision.",
+  },
+];
+</script>
 
 <template>
-  <section
-    id="about"
-    class="relative bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 py-20 lg:py-28 overflow-hidden"
-  >
-    <!-- Background effects -->
-    <div class="absolute inset-0 opacity-30">
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-emerald-500/20 blur-3xl rounded-full"></div>
-    </div>
+  <section id="about" class="relative py-24 lg:py-32 bg-[#0B0B0E] border-t border-white/[0.05]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Left Column -->
+        <div v-reveal class="lg:col-span-5 space-y-5">
+          <div class="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#D4AF7A]">
+            <span>01</span>
+            <span class="w-8 h-px bg-[#D4AF7A]/60"></span>
+            <span>The Artist</span>
+          </div>
 
-    <div class="relative max-w-5xl mx-auto px-6">
-      <!-- Section Header -->
-      <div 
-        class="text-center mb-12"
-        data-aos="fade-up"
-        data-aos-duration="1000"
-      >
-        <span class="inline-block px-4 py-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-emerald-400 text-sm font-medium backdrop-blur-sm mb-6">
-          About Me
-        </span>
-        <h2 
-          class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6"
-          data-aos="fade-up"
-          data-aos-duration="1000"
-          data-aos-delay="100"
-        >
-          Telling Stories Through 
-          <span class="block bg-gradient-to-r from-emerald-400 via-green-400 to-teal-400 bg-clip-text text-transparent">
-            The Lens
-          </span>
-        </h2>
-      </div>
+          <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.08] text-[#F5F3EF]">
+            Telling Stories
+            <span class="block italic font-normal text-[#D4AF7A]">Through The Lens</span>
+          </h2>
+        </div>
 
-      <!-- Content Card -->
-      <div 
-        class="bg-slate-800/30 backdrop-blur-xl border border-slate-700/50 rounded-3xl p-8 lg:p-12 shadow-2xl"
-        data-aos="fade-up"
-        data-aos-duration="1000"
-        data-aos-delay="200"
-      >
-        <div class="space-y-6 text-center">
-          <!-- Intro Text -->
-          <p class="text-lg sm:text-xl text-slate-200 leading-relaxed">
-            Hi, I'm <span class="text-emerald-400 font-semibold">Okorobobi Godwin</span>, a photographer with a passion for capturing real, honest moments.
-          </p>
-          
-          <!-- Description -->
-          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl mx-auto">
-            Whether it's portraits, events, or everyday life, I aim to create images that feel natural, meaningful, and timeless. Every photograph tells a story, and I'm here to help you tell yours.
+        <!-- Right Column -->
+        <div v-reveal="120" class="lg:col-span-7 space-y-8">
+          <p class="text-xl sm:text-2xl text-[#F5F3EF] font-light leading-relaxed">
+            Hi, I'm <span class="text-[#D4AF7A] font-medium">Okorobobi Godwin</span>, a photographer with a passion for capturing real, honest moments.
           </p>
 
-          <!-- Stats -->
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-6 pt-8 mt-8 border-t border-slate-700/50">
-            <div class="space-y-2">
-              <div class="text-3xl sm:text-4xl font-bold text-emerald-400">500+</div>
-              <div class="text-sm text-slate-400">Events Captured</div>
-            </div>
-            <div class="space-y-2">
-              <div class="text-3xl sm:text-4xl font-bold text-emerald-400">1000+</div>
-              <div class="text-sm text-slate-400">Happy Clients</div>
-            </div>
-            <div class="space-y-2">
-              <div class="text-3xl sm:text-4xl font-bold text-emerald-400">5+</div>
-              <div class="text-sm text-slate-400">Years Experience</div>
-            </div>
-            <div class="space-y-2">
-              <div class="text-3xl sm:text-4xl font-bold text-emerald-400">5★</div>
-              <div class="text-sm text-slate-400">Rated Service</div>
+          <p class="text-base sm:text-lg text-[#9CA3AF] leading-relaxed">
+            Whether it's intimate portraits, milestone celebrations, or everyday life, I aim to create images that feel natural, meaningful, and timeless. Every photograph tells a story—and I'm here to help you tell yours.
+          </p>
+
+          <!-- Stats Row -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 py-8 border-y border-white/[0.08]">
+            <div v-for="stat in stats" :key="stat.label" class="space-y-1">
+              <div class="font-display text-3xl sm:text-4xl font-semibold text-[#D4AF7A]">
+                {{ stat.value }}
+              </div>
+              <div class="text-xs uppercase tracking-[0.15em] text-[#9CA3AF]">
+                {{ stat.label }}
+              </div>
             </div>
           </div>
 
-          <!-- CTA -->
-          <div class="pt-8">
+          <div class="pt-1">
             <a
               href="#contact"
-              class="inline-flex items-center gap-2 px-8 py-4 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-xl transition-all duration-300 hover:shadow-2xl hover:shadow-emerald-500/50 hover:-translate-y-0.5"
+              class="inline-flex items-center gap-3 text-xs uppercase tracking-[0.2em] font-semibold text-[#F5F3EF] hover:text-[#D4AF7A] transition-colors group"
             >
-              Let's Work Together
-              <i class="pi pi-arrow-right text-sm"></i>
+              <span>Let's Work Together</span>
+              <i class="pi pi-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
             </a>
           </div>
         </div>
       </div>
 
-      <!-- Feature Cards -->
-      <div 
-        class="grid sm:grid-cols-3 gap-6 mt-12"
-        data-aos="fade-up"
-        data-aos-duration="1000"
-        data-aos-delay="300"
-      >
-        <div class="bg-slate-800/30 backdrop-blur-sm border border-slate-700/50 rounded-xl p-6 text-center hover:border-emerald-500/50 transition-all duration-300">
-          <div class="w-14 h-14 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
-            <i class="pi pi-heart text-2xl text-emerald-400"></i>
+      <!-- Three Pillars -->
+      <div class="grid md:grid-cols-3 gap-6 mt-16 lg:mt-20">
+        <div
+          v-for="(pillar, idx) in pillars"
+          :key="pillar.title"
+          v-reveal="idx * 100"
+          class="p-8 rounded-2xl bg-[#111114] border border-white/[0.06] hover:border-[#D4AF7A]/35 transition-colors duration-300"
+        >
+          <div class="w-11 h-11 rounded-full bg-[#D4AF7A]/10 border border-[#D4AF7A]/25 flex items-center justify-center mb-5">
+            <i :class="pillar.icon" class="text-base text-[#D4AF7A]"></i>
           </div>
-          <h3 class="text-white font-semibold mb-2">Passionate</h3>
-          <p class="text-slate-400 text-sm">Every shot comes from the heart</p>
-        </div>
-
-        <div class="bg-slate-800/30 backdrop-blur-sm border border-slate-700/50 rounded-xl p-6 text-center hover:border-emerald-500/50 transition-all duration-300">
-          <div class="w-14 h-14 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
-            <i class="pi pi-star text-2xl text-emerald-400"></i>
-          </div>
-          <h3 class="text-white font-semibold mb-2">Professional</h3>
-          <p class="text-slate-400 text-sm">High-quality results, always</p>
-        </div>
-
-        <div class="bg-slate-800/30 backdrop-blur-sm border border-slate-700/50 rounded-xl p-6 text-center hover:border-emerald-500/50 transition-all duration-300">
-          <div class="w-14 h-14 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
-            <i class="pi pi-users text-2xl text-emerald-400"></i>
-          </div>
-          <h3 class="text-white font-semibold mb-2">Client-Focused</h3>
-          <p class="text-slate-400 text-sm">Your vision is my priority</p>
+          <h3 class="font-display text-2xl text-[#F5F3EF] mb-2">{{ pillar.title }}</h3>
+          <p class="text-sm text-[#9CA3AF] leading-relaxed">{{ pillar.description }}</p>
         </div>
       </div>
     </div>
