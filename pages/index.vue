@@ -1,4 +1,10 @@
-<script setup>
+<script setup lang="ts">
+import { computed } from "vue";
+import { useGalleryImages } from "~/composables/useMedia";
+
+const { data: galleryData } = await useGalleryImages();
+const galleryImages = computed(() => galleryData.value?.images ?? []);
+
 useHead({
   title: "Ezzy Gabby Photography ",
   meta: [
@@ -52,8 +58,8 @@ useHead({
   </header>
   <main>
     <About />
-    <Services />
-    <HomeGallery />
+    <Services :images="galleryImages" />
+    <HomeGallery :images="galleryImages" />
     <Book />
     <Contact />
   </main>

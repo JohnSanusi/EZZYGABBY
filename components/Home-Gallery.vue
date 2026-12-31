@@ -7,7 +7,15 @@ import {
   useGalleryImages,
 } from "~/composables/useMedia";
 
-const { data } = await useGalleryImages();
+import type { GalleryItem } from "~/types/media";
+
+const props = defineProps<{
+  images?: GalleryItem[];
+}>();
+
+const { data } = props.images
+  ? { data: ref({ images: props.images }) }
+  : await useGalleryImages();
 
 const featuredImages = computed(() => {
   const all = data.value?.images ?? [];
@@ -71,7 +79,7 @@ const bentoSlotClass = (idx: number) => {
             :srcset="getMediaSrcSet(image.src, image.provider)"
             :sizes="idx === 0 || idx === 6 ? '(max-width: 768px) 50vw, 50vw' : '(max-width: 768px) 50vw, 25vw'"
             :alt="image.alt"
-            loading="lazy"
+            loading="eager"
             decoding="async"
             class="relative w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
           />
@@ -93,15 +101,15 @@ const bentoSlotClass = (idx: number) => {
     <div v-if="stripImages.length > 0" class="mt-14 pt-10 border-t border-white/[0.05]">
       <div class="animate-marquee-slow gap-4 px-4">
         <NuxtLink
-          v-for="image in [...stripImages, ...stripImages]"
-          :key="`${image.id}-${Math.random()}`"
+          v-for="(image, stripIdx) in [...stripImages, ...stripImages]"
+          :key="`strip-${stripIdx}-${image.id}`"
           to="/gallery"
           class="group relative w-48 sm:w-56 aspect-[3/4] shrink-0 overflow-hidden rounded-lg bg-[#111114] border border-white/[0.07]"
         >
           <img
             :src="getMediaSrc(image.src, image.provider, 480)"
             :alt="image.alt"
-            loading="lazy"
+            loading="eager"
             decoding="async"
             class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
           />

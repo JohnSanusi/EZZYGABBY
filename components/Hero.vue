@@ -100,7 +100,7 @@ onUnmounted(() => {
         <div class="lg:col-span-7 space-y-6">
           <div class="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#D4AF7A]">
             <span class="w-8 h-px bg-[#D4AF7A]/80"></span>
-            <span>51.5443° N · London · Visual Archive</span>
+            <span>London · Visual Archive</span>
           </div>
 
           <h1 class="font-display text-5xl sm:text-7xl lg:text-[5.25rem] font-medium leading-[0.98] tracking-tight text-[#F5F3EF]">

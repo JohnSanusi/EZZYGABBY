@@ -1,8 +1,15 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { getMediaBlurSrc, getMediaSrc, useGalleryImages } from "~/composables/useMedia";
+import type { GalleryItem } from "~/types/media";
 
-const { data } = await useGalleryImages();
+const props = defineProps<{
+  images?: GalleryItem[];
+}>();
+
+const { data } = props.images
+  ? { data: ref({ images: props.images }) }
+  : await useGalleryImages();
 const activeIndex = ref(0);
 
 const services = [
