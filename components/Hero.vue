@@ -46,29 +46,25 @@ onUnmounted(() => {
       aria-hidden="true"
       class="pointer-events-none absolute -top-40 right-0 w-[520px] h-[520px] rounded-full bg-[#D4AF7A]/[0.06] blur-[140px]"
     ></div>
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute bottom-0 -left-32 w-[420px] h-[420px] rounded-full bg-emerald-500/[0.04] blur-[140px]"
-    ></div>
 
     <div class="relative max-w-7xl mx-auto px-6 lg:px-10 w-full">
-      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-12 items-center">
         <!-- Editorial Copy -->
         <div class="lg:col-span-5 space-y-8">
           <div class="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#D4AF7A]">
             <span class="w-8 h-px bg-[#D4AF7A]/70"></span>
-            <span>London, UK · Visual Storyteller</span>
+            <span>London · Editorial &amp; Event Photography</span>
           </div>
 
-          <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-medium leading-[1.03] tracking-tight text-[#F5F3EF]">
+          <h1 class="font-display text-5xl sm:text-6xl lg:text-[4.5rem] font-medium leading-[1.02] tracking-tight text-[#F5F3EF]">
             Time Fades,
             <span class="block italic font-normal text-[#D4AF7A] mt-1">
-              My Shots Don't.
+              The Frame Remains.
             </span>
           </h1>
 
           <p class="text-base sm:text-lg text-[#9CA3AF] leading-relaxed max-w-md font-light">
-            I don't just take pictures — I capture atmosphere. Weddings, editorial portraits, and raw moments crafted to outlast the moment.
+            Unscripted emotion, sculpted light, and quiet elegance. Weddings, intimate portraits, and celebrations composed to endure.
           </p>
 
           <div class="flex flex-wrap items-center gap-4 pt-2">
@@ -76,14 +72,14 @@ onUnmounted(() => {
               to="/gallery"
               class="px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-semibold bg-[#D4AF7A] text-[#08080A] hover:bg-[#E2C293] rounded-full transition-all duration-300 hover:shadow-[0_0_30px_rgba(212,175,122,0.28)]"
             >
-              Explore Portfolio
+              View Portfolio
             </NuxtLink>
 
             <a
-              href="#contact"
+              href="#book"
               class="px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-[#F5F3EF] border border-white/15 hover:border-[#D4AF7A]/60 rounded-full transition-colors duration-300"
             >
-              Get In Touch
+              Book a Session
             </a>
           </div>
 
@@ -156,7 +152,7 @@ onUnmounted(() => {
                     to="/gallery"
                     class="hidden sm:inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#F5F3EF] hover:text-[#D4AF7A] transition-colors shrink-0"
                   >
-                    <span>View All</span>
+                    <span>Explore</span>
                     <i class="pi pi-arrow-up-right text-xs"></i>
                   </NuxtLink>
                 </div>
