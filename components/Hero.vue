@@ -13,20 +13,32 @@ const activeIndex = ref(0);
 
 const activeSlide = computed(() => slides.value[activeIndex.value] ?? null);
 
-useHead(() => {
-  const first = slides.value[0];
-  if (!first) return {};
-  return {
-    link: [
-      {
-        rel: "preload",
-        as: "image",
-        href: getMediaSrc(first.src, first.provider, 1280),
-        imagesrcset: getMediaSrcSet(first.src, first.provider),
-        imagesizes: "100vw",
-      },
-    ],
-  };
+const firstSlide = computed(() => slides.value[0] ?? null);
+const preloadHref = computed(() =>
+  firstSlide.value
+    ? getMediaSrc(firstSlide.value.src, firstSlide.value.provider, 1080)
+    : undefined
+);
+const preloadSrcSet = computed(() =>
+  firstSlide.value
+    ? getMediaSrcSet(firstSlide.value.src, firstSlide.value.provider)
+    : undefined
+);
+
+useHead({
+  link: computed(() =>
+    preloadHref.value
+      ? [
+          {
+            rel: "preload",
+            as: "image",
+            href: preloadHref.value,
+            imagesrcset: preloadSrcSet.value,
+            imagesizes: "100vw",
+          },
+        ]
+      : []
+  ),
 });
 
 let timer: ReturnType<typeof setInterval> | null = null;

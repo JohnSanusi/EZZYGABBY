@@ -21,14 +21,22 @@ export function useGalleryImages() {
   });
 }
 
+function getCloudName(): string {
+  try {
+    const config = useRuntimeConfig();
+    return config.public.cloudinaryCloudName || "qg0bcvwp";
+  } catch {
+    return "qg0bcvwp";
+  }
+}
+
 export function getMediaSrc(
   src: string,
   provider: MediaProvider,
   width = 900
 ): string {
   if (provider !== "cloudinary") return src;
-  const config = useRuntimeConfig();
-  const cloudName = config.public.cloudinaryCloudName || "qg0bcvwp";
+  const cloudName = getCloudName();
   const cleanSrc = src.replace(/^\/+/, "");
   return `https://res.cloudinary.com/${cloudName}/image/upload/f_auto,q_auto,w_${width},c_limit/${cleanSrc}`;
 }
@@ -38,8 +46,7 @@ export function getMediaBlurSrc(
   provider: MediaProvider
 ): string | undefined {
   if (provider !== "cloudinary") return undefined;
-  const config = useRuntimeConfig();
-  const cloudName = config.public.cloudinaryCloudName || "qg0bcvwp";
+  const cloudName = getCloudName();
   const cleanSrc = src.replace(/^\/+/, "");
   return `https://res.cloudinary.com/${cloudName}/image/upload/f_auto,q_10,w_32,e_blur:600/${cleanSrc}`;
 }
