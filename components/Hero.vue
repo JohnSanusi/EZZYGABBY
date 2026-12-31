@@ -109,55 +109,54 @@ onUnmounted(() => {
 
         <!-- Editorial Showcase Frame -->
         <div class="lg:col-span-7">
-          <div class="relative aspect-[4/5] sm:aspect-[16/13] lg:aspect-[5/4] rounded-2xl overflow-hidden bg-[#111114] border border-white/[0.08] shadow-2xl">
-            <Transition
-              mode="out-in"
-              enter-active-class="transition-all duration-700 ease-out"
-              enter-from-class="opacity-0 scale-105"
-              enter-to-class="opacity-100 scale-100"
-              leave-active-class="transition-all duration-500 ease-in"
-              leave-from-class="opacity-100 scale-100"
-              leave-to-class="opacity-0"
+          <div class="relative aspect-[4/5] sm:aspect-[16/13] lg:aspect-[5/4] w-full rounded-2xl overflow-hidden bg-[#111114] border border-white/[0.08] shadow-2xl">
+            <div
+              v-for="(slide, idx) in slides"
+              :key="slide.id"
+              class="absolute inset-0 transition-all duration-700 ease-out"
+              :class="
+                idx === activeIndex
+                  ? 'opacity-100 scale-100 z-10'
+                  : 'opacity-0 scale-105 z-0 pointer-events-none'
+              "
             >
-              <div
-                v-if="activeSlide"
-                :key="activeSlide.id"
-                class="relative w-full h-full"
-              >
-                <NuxtImg
-                  :provider="activeSlide.provider === 'cloudinary' ? 'cloudinary' : undefined"
-                  :src="activeSlide.src"
-                  :alt="activeSlide.alt"
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  fetchpriority="high"
-                  class="w-full h-full object-cover"
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#08080A]/85 via-[#08080A]/10 to-transparent"></div>
+              <NuxtImg
+                :provider="slide.provider === 'cloudinary' ? 'cloudinary' : undefined"
+                :src="slide.src"
+                :alt="slide.alt"
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                :fetchpriority="idx === 0 ? 'high' : undefined"
+                :loading="idx === 0 ? 'eager' : 'lazy'"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#08080A]/85 via-[#08080A]/10 to-transparent"></div>
+            </div>
 
-                <!-- Slide Caption -->
-                <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4">
-                  <div>
-                    <p class="text-[11px] uppercase tracking-[0.25em] text-[#D4AF7A] mb-1">
-                      Featured Series
-                    </p>
-                    <h2 class="font-display text-2xl sm:text-3xl text-[#F5F3EF] font-medium">
-                      {{ activeSlide.title }}
-                    </h2>
-                    <p v-if="activeSlide.subtitle" class="text-xs sm:text-sm text-[#9CA3AF] mt-0.5">
-                      {{ activeSlide.subtitle }}
-                    </p>
-                  </div>
-
-                  <NuxtLink
-                    to="/gallery"
-                    class="hidden sm:inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#F5F3EF] hover:text-[#D4AF7A] transition-colors shrink-0"
-                  >
-                    <span>Explore</span>
-                    <i class="pi pi-arrow-up-right text-xs"></i>
-                  </NuxtLink>
-                </div>
+            <!-- Slide Caption -->
+            <div
+              v-if="activeSlide"
+              class="absolute bottom-6 left-6 right-6 z-20 flex items-end justify-between gap-4"
+            >
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.25em] text-[#D4AF7A] mb-1">
+                  Featured Series
+                </p>
+                <h2 class="font-display text-2xl sm:text-3xl text-[#F5F3EF] font-medium">
+                  {{ activeSlide.title }}
+                </h2>
+                <p v-if="activeSlide.subtitle" class="text-xs sm:text-sm text-[#9CA3AF] mt-0.5">
+                  {{ activeSlide.subtitle }}
+                </p>
               </div>
-            </Transition>
+
+              <NuxtLink
+                to="/gallery"
+                class="hidden sm:inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#F5F3EF] hover:text-[#D4AF7A] transition-colors shrink-0"
+              >
+                <span>Explore</span>
+                <i class="pi pi-arrow-up-right text-xs"></i>
+              </NuxtLink>
+            </div>
           </div>
         </div>
       </div>
