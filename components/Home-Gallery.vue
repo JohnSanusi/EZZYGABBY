@@ -4,29 +4,24 @@ import {
   getMediaBlurSrc,
   getMediaSrc,
   getMediaSrcSet,
-  useGalleryImages,
 } from "~/composables/useMedia";
 
 import type { GalleryItem } from "~/types/media";
 
-const props = defineProps<{
-  images?: GalleryItem[];
-}>();
-
-const { data } = props.images
-  ? { data: ref({ images: props.images }) }
-  : await useGalleryImages();
+const props = withDefaults(
+  defineProps<{
+    images?: GalleryItem[];
+  }>(),
+  { images: () => [] }
+);
 
 const featuredImages = computed(() => {
-  const all = data.value?.images ?? [];
+  const all = props.images;
   const featured = all.filter((img) => img.featuredOnHome);
   return (featured.length >= 8 ? featured : all).slice(0, 8);
 });
 
-const stripImages = computed(() => {
-  const all = data.value?.images ?? [];
-  return all.slice(8, 20);
-});
+const stripImages = computed(() => props.images.slice(8, 20));
 
 const bentoSlotClass = (idx: number) => {
   if (idx === 0) return "md:col-span-2 md:row-span-2";

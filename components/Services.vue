@@ -1,15 +1,14 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { getMediaBlurSrc, getMediaSrc, useGalleryImages } from "~/composables/useMedia";
+import { getMediaBlurSrc, getMediaSrc } from "~/composables/useMedia";
 import type { GalleryItem } from "~/types/media";
 
-const props = defineProps<{
-  images?: GalleryItem[];
-}>();
-
-const { data } = props.images
-  ? { data: ref({ images: props.images }) }
-  : await useGalleryImages();
+const props = withDefaults(
+  defineProps<{
+    images?: GalleryItem[];
+  }>(),
+  { images: () => [] }
+);
 const activeIndex = ref(0);
 
 const services = [
@@ -52,7 +51,7 @@ const services = [
 ];
 
 const previewImages = computed(() => {
-  const all = data.value?.images ?? [];
+  const all = props.images;
   return [all[1] ?? all[0], all[0], all[3] ?? all[0]].filter(Boolean);
 });
 
