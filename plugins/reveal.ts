@@ -6,6 +6,8 @@ export default defineNuxtPlugin((nuxtApp) => {
       return {};
     },
     mounted(el: HTMLElement, binding: DirectiveBinding<number | undefined>) {
+      if (import.meta.server) return;
+
       const delay = typeof binding.value === "number" ? binding.value : 0;
       if (delay > 0) {
         el.style.transitionDelay = `${delay}ms`;
