@@ -3,20 +3,20 @@ const currentYear = new Date().getFullYear();
 </script>
 
 <template>
-  <footer class="bg-[#08080A] border-t border-white/[0.06] text-[#F5F3EF]">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16">
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/[0.06]">
+  <footer class="bg-[#08080A] border-t border-white/[0.06] text-[#F5F3EF] overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-10">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 pb-14 border-b border-white/[0.06]">
         <!-- Brand -->
         <div class="lg:col-span-2 space-y-5">
           <div class="flex items-center gap-3.5">
-            <img src="/logo.png" alt="EzzyGabby Logo" class="w-12 h-12 object-contain" />
+            <img src="/logo.png" alt="EzzyGabby Logo" class="w-11 h-11 object-contain" />
             <div>
               <h3 class="font-display text-2xl font-semibold text-[#F5F3EF]">EzzyGabby</h3>
-              <p class="text-[10px] uppercase tracking-[0.25em] text-[#D4AF7A]">Photography</p>
+              <p class="text-[10px] uppercase tracking-[0.25em] text-[#D4AF7A]">Visual Archive</p>
             </div>
           </div>
-          <p class="text-sm text-[#9CA3AF] leading-relaxed max-w-md">
-            Capturing life's precious moments with intention, craft, and timeless editorial aesthetics.
+          <p class="text-sm text-[#9CA3AF] leading-relaxed max-w-md font-light">
+            Capturing life's fleeting moments with intention, craft, and timeless editorial aesthetics.
           </p>
 
           <div class="flex items-center gap-3 pt-2">
@@ -82,6 +82,13 @@ const currentYear = new Date().getFullYear();
             </li>
           </ul>
         </div>
+      </div>
+
+      <!-- Oversized Editorial Wordmark -->
+      <div class="py-10 border-b border-white/[0.06] text-center select-none">
+        <p class="font-display text-[13vw] sm:text-[11vw] lg:text-[9.5rem] leading-none tracking-tight text-white/[0.04] font-semibold uppercase">
+          EzzyGabby
+        </p>
       </div>
 
       <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#6B7280]">

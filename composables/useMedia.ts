@@ -33,12 +33,23 @@ export function getMediaSrc(
   return `https://res.cloudinary.com/${cloudName}/image/upload/f_auto,q_auto,w_${width},c_limit/${cleanSrc}`;
 }
 
+export function getMediaBlurSrc(
+  src: string,
+  provider: MediaProvider
+): string | undefined {
+  if (provider !== "cloudinary") return undefined;
+  const config = useRuntimeConfig();
+  const cloudName = config.public.cloudinaryCloudName || "qg0bcvwp";
+  const cleanSrc = src.replace(/^\/+/, "");
+  return `https://res.cloudinary.com/${cloudName}/image/upload/f_auto,q_10,w_32,e_blur:600/${cleanSrc}`;
+}
+
 export function getMediaSrcSet(
   src: string,
   provider: MediaProvider
 ): string | undefined {
   if (provider !== "cloudinary") return undefined;
-  return [480, 800, 1200]
+  return [480, 800, 1280]
     .map((w) => `${getMediaSrc(src, provider, w)} ${w}w`)
     .join(", ");
 }

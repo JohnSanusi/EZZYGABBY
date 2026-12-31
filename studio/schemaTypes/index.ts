@@ -1,3 +1,3 @@
-import { galleryImageSchema, heroSlideSchema } from "../../sanity/schemas";
+import { galleryImageSchema, heroSlideSchema } from "./schemas";
 
 export const schemaTypes = [heroSlideSchema, galleryImageSchema];
