@@ -7,8 +7,20 @@ const { data } = await useGalleryImages();
 const featuredImages = computed(() => {
   const all = data.value?.images ?? [];
   const featured = all.filter((img) => img.featuredOnHome);
-  return (featured.length >= 6 ? featured : all).slice(0, 12);
+  return (featured.length >= 8 ? featured : all).slice(0, 8);
 });
+
+// Balanced 4-column x 3-row bento layout (12 cells total, zero gaps)
+const bentoSlotClass = (idx: number) => {
+  switch (idx) {
+    case 0:
+      return "col-span-2 row-span-2";
+    case 6:
+      return "col-span-2 row-span-1";
+    default:
+      return "col-span-1 row-span-1";
+  }
+};
 </script>
 
 <template>
@@ -36,26 +48,26 @@ const featuredImages = computed(() => {
         </NuxtLink>
       </div>
 
-      <!-- Editorial Grid -->
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+      <!-- Balanced Bento Editorial Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-4 auto-rows-[170px] sm:auto-rows-[210px] lg:auto-rows-[235px] gap-4 md:gap-5">
         <NuxtLink
           v-for="(image, idx) in featuredImages"
           :key="image.id"
           to="/gallery"
           v-reveal="(idx % 4) * 70"
           class="group relative overflow-hidden rounded-xl bg-[#111114] border border-white/[0.06]"
-          :class="idx % 5 === 0 ? 'row-span-2 aspect-[3/4]' : 'aspect-square'"
+          :class="bentoSlotClass(idx)"
         >
           <NuxtImg
             :provider="image.provider === 'cloudinary' ? 'cloudinary' : undefined"
             :src="image.src"
             :alt="image.alt"
-            sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            :sizes="idx === 0 || idx === 6 ? '(max-width: 768px) 100vw, 50vw' : '(max-width: 768px) 50vw, 25vw'"
             loading="lazy"
             class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-[#08080A]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400"></div>
-          <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-400">
+          <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-400">
             <span class="text-[10px] uppercase tracking-[0.22em] text-[#D4AF7A]">
               {{ image.category }}
             </span>

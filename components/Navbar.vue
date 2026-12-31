@@ -81,8 +81,16 @@ const closeNav = () => {
     >
       <div
         v-if="navOpen"
-        class="pointer-events-auto md:hidden fixed inset-0 z-40 bg-[#08080A]/98 backdrop-blur-2xl flex flex-col justify-between px-8 py-24"
+        class="pointer-events-auto md:hidden fixed inset-0 z-[60] bg-[#08080A]/98 backdrop-blur-2xl flex flex-col justify-between px-8 py-24"
       >
+        <button
+          type="button"
+          aria-label="Close navigation menu"
+          @click="closeNav"
+          class="absolute top-5 right-5 w-11 h-11 flex items-center justify-center rounded-full bg-white/[0.06] border border-white/15 text-[#F5F3EF] hover:border-[#D4AF7A] hover:text-[#D4AF7A] transition-colors cursor-pointer"
+        >
+          <i class="pi pi-times text-base"></i>
+        </button>
         <ul class="space-y-6">
           <li v-for="(link, idx) in links" :key="link.to">
             <NuxtLink

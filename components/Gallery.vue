@@ -118,15 +118,15 @@ onUnmounted(() => {
       </button>
     </div>
 
-    <!-- Paginated Grid -->
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+    <!-- Uniform Editorial Masonry Columns -->
+    <div class="columns-2 md:columns-3 lg:columns-4 gap-4 md:gap-6 space-y-4 md:space-y-6">
       <button
         v-for="(image, idx) in displayedImages"
         :key="image.id"
         type="button"
         @click="openLightbox(idx)"
-        class="group relative overflow-hidden rounded-xl bg-[#111114] border border-white/[0.06] text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D4AF7A]"
-        :class="image.aspect === 'portrait' ? 'row-span-2 aspect-[3/4]' : 'aspect-square'"
+        class="group relative block w-full break-inside-avoid overflow-hidden rounded-xl bg-[#111114] border border-white/[0.06] text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D4AF7A]"
+        :class="image.aspect === 'portrait' ? 'aspect-[3/4]' : 'aspect-square'"
       >
         <NuxtImg
           :provider="image.provider === 'cloudinary' ? 'cloudinary' : undefined"
